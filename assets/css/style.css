@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap");
 
 :root{
-    --primary: #000;
+    --primary: #0f0f0f;
     --back-color: #970c0c49;
     --nav-color: #0a0a40;}
 
@@ -59,7 +59,7 @@ html {
 body {
     width: 100%;
     font-family: "Inter", sans-serif;
-    color: rgb(15, 15, 15);
+    color: #0f0f0f;
     background-color: rgb(198, 201, 201);
     overflow-x: hidden;
 }
@@ -969,5 +969,278 @@ nav {
         left: 30px;
         top: 30px;
         transform: rotateY(var(--i)) translateZ(150px);
+    }
+}
+
+/* ======================================================
+   FORMULÁRIO DE CADASTRO
+   ====================================================== */
+[hidden] {
+    display: none !important;
+}
+
+.pagina-form {
+    background-color: #0b0b0f;
+    color: #e9e9ef;
+    min-height: 100vh;
+}
+
+.form-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 16px 60px;
+}
+
+.form-cabecalho {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.form-titulo {
+    font-family: "Cinzel", serif;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    color: #ffffff;
+    letter-spacing: 3px;
+}
+
+.form-sub {
+    margin-top: 8px;
+    color: rgba(233, 233, 239, 0.7);
+}
+
+.form-lykn fieldset {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 22px 20px 8px;
+    margin-bottom: 22px;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.form-lykn legend {
+    padding: 0 10px;
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #72c6ff;
+}
+
+.form-linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.campo label,
+.campo-titulo {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: #ffffff;
+}
+
+.obrigatorio {
+    color: #ff7aa8;
+}
+
+.opcional {
+    font-weight: 400;
+    color: rgba(233, 233, 239, 0.55);
+    font-size: 0.85rem;
+}
+
+.form-lykn input[type="text"],
+.form-lykn input[type="email"],
+.form-lykn input[type="tel"],
+.form-lykn input[type="number"],
+.form-lykn textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    background-color: #16161d;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-lykn textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-lykn input::placeholder,
+.form-lykn textarea::placeholder {
+    color: rgba(233, 233, 239, 0.35);
+}
+
+.form-lykn input:focus,
+.form-lykn textarea:focus {
+    outline: none;
+    border-color: #72c6ff;
+    box-shadow: 0 0 0 3px rgba(114, 198, 255, 0.25);
+}
+
+.form-lykn .invalido {
+    border-color: #ff6b81 !important;
+}
+
+.erro {
+    min-height: 1em;
+    margin-top: 4px;
+    font-size: 0.82rem;
+    color: #ff8fa0;
+}
+
+.contador {
+    align-self: flex-end;
+    margin-top: 4px;
+    font-size: 0.8rem;
+    color: rgba(233, 233, 239, 0.5);
+}
+
+/* gênero */
+.opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    padding-top: 4px;
+}
+
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400 !important;
+    cursor: pointer;
+}
+
+.opcao input {
+    accent-color: #72c6ff;
+    width: 18px;
+    height: 18px;
+}
+
+/* membro favorito: botões grandes */
+.membros-escolha {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+.membro-opcao {
+    position: relative;
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+.membro-opcao input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.membro-opcao span {
+    display: block;
+    text-align: center;
+    padding: 14px 6px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    font-family: "Cinzel", serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.membro-opcao:hover span {
+    border-color: #72c6ff;
+}
+
+.membro-opcao input:checked + span {
+    background-color: #72c6ff;
+    border-color: #72c6ff;
+    color: #0b0b0f;
+}
+
+.membro-opcao input:focus-visible + span {
+    box-shadow: 0 0 0 3px rgba(114, 198, 255, 0.45);
+}
+
+.legenda-obrigatorio {
+    font-size: 0.85rem;
+    color: rgba(233, 233, 239, 0.6);
+    margin-bottom: 16px;
+}
+
+.form-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.form-botoes .button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    margin: 0;
+}
+
+.button-secundario {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+.button-secundario:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* mensagem de sucesso */
+.form-sucesso {
+    text-align: center;
+    padding: 40px 20px;
+    border: 1px solid rgba(114, 198, 255, 0.4);
+    border-radius: 14px;
+    background-color: rgba(114, 198, 255, 0.06);
+    outline: none;
+}
+
+.form-sucesso h2 {
+    font-family: "Cinzel", serif;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.form-sucesso p {
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+.form-sucesso .form-botoes {
+    justify-content: center;
+}
+
+@media (max-width: 600px) {
+    .form-linha {
+        grid-template-columns: 1fr;
+    }
+
+    .membros-escolha {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .form-lykn fieldset {
+        padding: 18px 14px 4px;
+    }
+
+    .form-botoes .button {
+        flex: 1;
+        text-align: center;
     }
 }

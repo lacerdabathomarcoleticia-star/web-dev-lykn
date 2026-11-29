@@ -1,72 +1,245 @@
 <!DOCTYPE html>
-<html lang="Pt-BR">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="../css/style.css">
+    <meta name="theme-color" content="#0b0b0f">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="shortcut icon" href="../images/images (2).jpg" type="image/x-icon">
+    <title>Cadastro | LYKN</title>
 </head>
-<body>
-    <h2 class="centralizar">Formulario</h2>
- <nav>
- <form>
-    <fieldset>
-        <legend>Preencha aqui:</legend>
-        <h4>Nome completo:</h4>
-    <form>
-     <label for="nome">Nome:</label>
-    <input type="text" id="nome" name="nome">
+<body class="pagina-form">
+
+  <!-- Barra do topo, igual à da página inicial -->
+  <header class="vitrine">
+    <div class="vitrine-barra">
+      <a href="../../index.html" class="vitrine-logo"><img src="../images/traced-Gemini_Generated_Image_v2lxrfv2lxrfv2lx.png" alt="LYKN - voltar ao início" width="90"></a>
+      <ul class="vitrine-menu">
+        <li><a href="../../index.html">INÍCIO</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="form-container">
+    <div class="form-cabecalho">
+      <h1 class="form-titulo">Cadastro de fã</h1>
+      <p class="form-sub">Conte um pouco sobre você e deixe seu recado para o LYKN.</p>
+    </div>
+
+    <form id="form-cadastro" class="form-lykn" novalidate>
+
+      <fieldset>
+        <legend>Sobre você</legend>
+
+        <div class="form-linha">
+          <div class="campo">
+            <label for="nome">Nome <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" id="nome" name="nome" autocomplete="given-name" required>
+            <small class="erro" id="erro-nome"></small>
+          </div>
+
+          <div class="campo">
+            <label for="sobrenome">Sobrenome <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="text" id="sobrenome" name="sobrenome" autocomplete="family-name" required>
+            <small class="erro" id="erro-sobrenome"></small>
+          </div>
+        </div>
+
+        <div class="form-linha">
+          <div class="campo">
+            <label for="idade">Idade <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="number" id="idade" name="idade" min="1" max="120" inputmode="numeric" required>
+            <small class="erro" id="erro-idade"></small>
+          </div>
+
+          <div class="campo">
+            <span class="campo-titulo" id="titulo-genero">Gênero</span>
+            <div class="opcoes" role="radiogroup" aria-labelledby="titulo-genero">
+              <label class="opcao"><input type="radio" name="genero" value="feminino"> Feminino</label>
+              <label class="opcao"><input type="radio" name="genero" value="masculino"> Masculino</label>
+              <label class="opcao"><input type="radio" name="genero" value="outro"> Outro</label>
+              <label class="opcao"><input type="radio" name="genero" value="prefiro-nao-dizer"> Prefiro não dizer</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contato</legend>
+
+        <div class="form-linha">
+          <div class="campo">
+            <label for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+            <small class="erro" id="erro-email"></small>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone <span class="opcional">(opcional)</span></label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(11) 91234-5678" maxlength="15">
+            <small class="erro" id="erro-telefone"></small>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>LYKN</legend>
+
+        <div class="campo">
+          <span class="campo-titulo">Membro favorito <span class="obrigatorio" aria-hidden="true">*</span></span>
+          <div class="membros-escolha" role="radiogroup" aria-label="Membro favorito">
+            <label class="membro-opcao"><input type="radio" name="membro" value="TUI" required><span>TUI</span></label>
+            <label class="membro-opcao"><input type="radio" name="membro" value="HONG"><span>HONG</span></label>
+            <label class="membro-opcao"><input type="radio" name="membro" value="NUT"><span>NUT</span></label>
+            <label class="membro-opcao"><input type="radio" name="membro" value="LEGO"><span>LEGO</span></label>
+            <label class="membro-opcao"><input type="radio" name="membro" value="WILLIAM"><span>WILLIAM</span></label>
+          </div>
+          <small class="erro" id="erro-membro"></small>
+        </div>
+
+        <div class="campo">
+          <label for="comentarios">Comentário <span class="opcional">(opcional)</span></label>
+          <textarea id="comentarios" name="comentarios" rows="5" maxlength="500" placeholder="Deixe seu recado aqui..."></textarea>
+          <small class="contador" id="contador">0 / 500</small>
+        </div>
+      </fieldset>
+
+      <p class="legenda-obrigatorio"><span class="obrigatorio">*</span> campos obrigatórios</p>
+
+      <div class="form-botoes">
+        <button type="submit" class="button">Enviar</button>
+        <button type="reset" class="button button-secundario">Limpar</button>
+      </div>
     </form>
-    <form>
-    <label for="sobrenome">Sobrenome:</label>
-    <input type="text" id="sobrenome" name="sobrenome">
-  </form>
-   <h4>Qual é o seu membro favorito do LYKN?</h4>
- <select  name="MEMBRO FAVORITO">
-    <option value="TUI">TUI</option>
-    <option value="HONG">HONG</option>
-    <option value="NUT">NUT</option>
-    <option value="LEGO">LEGO</option>
-    <option value="WILLIAM">WILLIAM</option>
-     </select>
-    
-   <h4>Qual é o seu gênero?</h4>
-  <form>
-    <span>masculino</span>
-    <input type="radio" name="Genero" value="masculino">
-    <span>feminino</span>
-    <input type="radio" name="Genero" value="feminino">
-    <span>outro</span>
-    <input type="radio" name="Genero" value="outro">
- <h4>Selecione sua idade:</h4>
- </form>
- <form>
-    <label for="idade">.</label>
-    <input type="number" id="idade" name="idade">
-    <h4>E-mail para contato:</h4>
-    <label for="email">.</label>
-    <input type="email" id="email" name="email">
-    <h4>Telefone para contato:</h4>
-    <label for="telefone">.</label>
-    <input type="tel" id="telefone" name="telefone">
- </form>
-   <h2><i>COMENTÁRIOS</i></h2>
 
- <textarea name="comentarios" rows="5" cols="50" placeholder="Deixe seu comentário aqui..."></textarea>
-  
- 
- </fieldset>
- 
+    <!-- Mensagem que aparece depois de enviar -->
+    <div class="form-sucesso" id="form-sucesso" hidden tabindex="-1">
+      <h2>Obrigado, <span id="sucesso-nome"></span>!</h2>
+      <p>Seu cadastro foi recebido. Que bom ter mais um fã do <strong id="sucesso-membro"></strong> por aqui! 💙</p>
+      <div class="form-botoes">
+        <a href="../../index.html" class="button">Voltar ao início</a>
+        <button type="button" class="button button-secundario" id="novo-cadastro">Fazer outro cadastro</button>
+      </div>
+    </div>
+  </main>
 
- </nav>
- <h4>Finalizar o formulário:</h4>
- <form>
-    <button type="submit" class="button" >Enviar</button>  
-    <button type="reset" class="button" >Limpar</button >
- </form>
- </nav>
+  <script>
+    (function () {
+      var form = document.getElementById("form-cadastro");
+      var sucesso = document.getElementById("form-sucesso");
+      var comentario = document.getElementById("comentarios");
+      var contador = document.getElementById("contador");
+      var telefone = document.getElementById("telefone");
+
+      /* contador de caracteres do comentário */
+      function atualizarContador() {
+        contador.textContent = comentario.value.length + " / 500";
+      }
+      comentario.addEventListener("input", atualizarContador);
+
+      /* máscara do telefone: (11) 91234-5678 */
+      telefone.addEventListener("input", function () {
+        var n = telefone.value.replace(/\D/g, "").slice(0, 11);
+        var t = n;
+        if (n.length > 2) t = "(" + n.slice(0, 2) + ") " + n.slice(2);
+        if (n.length > 7) t = "(" + n.slice(0, 2) + ") " + n.slice(2, n.length - 4) + "-" + n.slice(n.length - 4);
+        telefone.value = t;
+      });
+
+      function mostrarErro(id, campo, mensagem) {
+        var el = document.getElementById("erro-" + id);
+        el.textContent = mensagem || "";
+        if (campo) {
+          campo.classList.toggle("invalido", !!mensagem);
+          campo.setAttribute("aria-invalid", mensagem ? "true" : "false");
+          if (mensagem) campo.setAttribute("aria-describedby", "erro-" + id);
+        }
+        return !mensagem;
+      }
+
+      function validar() {
+        var ok = true;
+        var primeiroErro = null;
+
+        function checar(id, mensagem) {
+          var campo = document.getElementById(id);
+          var valido = mostrarErro(id, campo, mensagem);
+          if (!valido && !primeiroErro) primeiroErro = campo;
+          ok = ok && valido;
+        }
+
+        var nome = form.nome.value.trim();
+        checar("nome", nome ? "" : "Digite seu nome.");
+
+        var sobrenome = form.sobrenome.value.trim();
+        checar("sobrenome", sobrenome ? "" : "Digite seu sobrenome.");
+
+        var idade = form.idade.value;
+        checar("idade", !idade ? "Digite sua idade." :
+          (idade < 1 || idade > 120) ? "Digite uma idade entre 1 e 120." : "");
+
+        var email = form.email.value.trim();
+        checar("email", !email ? "Digite seu e-mail." :
+          !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "Esse e-mail não parece válido." : "");
+
+        var tel = form.telefone.value.replace(/\D/g, "");
+        checar("telefone", tel && tel.length < 10 ? "Telefone incompleto: use DDD + número." : "");
+
+        var membro = form.querySelector('input[name="membro"]:checked');
+        var msgMembro = membro ? "" : "Escolha seu membro favorito.";
+        mostrarErro("membro", null, msgMembro);
+        if (msgMembro) {
+          ok = false;
+          if (!primeiroErro) primeiroErro = form.querySelector('input[name="membro"]');
+        }
+
+        if (primeiroErro) primeiroErro.focus();
+        return ok;
+      }
+
+      /* tira o erro do campo assim que a pessoa corrige */
+      form.addEventListener("input", function (e) {
+        if (e.target.classList.contains("invalido")) {
+          mostrarErro(e.target.id, e.target, "");
+        }
+        if (e.target.name === "membro") mostrarErro("membro", null, "");
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!validar()) return;
+
+        document.getElementById("sucesso-nome").textContent = form.nome.value.trim();
+        document.getElementById("sucesso-membro").textContent =
+          form.querySelector('input[name="membro"]:checked').value;
+
+        form.hidden = true;
+        sucesso.hidden = false;
+        sucesso.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      form.addEventListener("reset", function () {
+        setTimeout(function () {
+          form.querySelectorAll(".erro").forEach(function (el) { el.textContent = ""; });
+          form.querySelectorAll(".invalido").forEach(function (el) {
+            el.classList.remove("invalido");
+            el.removeAttribute("aria-invalid");
+          });
+          atualizarContador();
+        });
+      });
+
+      document.getElementById("novo-cadastro").addEventListener("click", function () {
+        form.reset();
+        sucesso.hidden = true;
+        form.hidden = false;
+        form.nome.focus();
+      });
+    })();
+  </script>
 </body>
 </html>
