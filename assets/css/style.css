@@ -116,7 +116,7 @@ nav {
 /* Links */
 a {
     text-decoration: none;
-    color: rgb(19, 89, 89);
+    color: #080452;
 }
 
 /* Textos */
@@ -417,7 +417,7 @@ section article p {
 }
 
 .tabela-lykn a {
-    color: #72c6ff;
+    color: #0e0548;
     text-decoration: none;
     font-weight: bold;
 }
@@ -1245,3 +1245,79 @@ nav {
     }
 }
 
+
+/* ======================================================
+   RODAPÉ COM CRÉDITOS
+   ====================================================== */
+.rodape {
+    background-color: #0b0b0f;
+    color: rgba(233, 233, 239, 0.8);
+    margin-top: 40px;
+    padding: 40px 20px 28px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.rodape a {
+    color: #72c6ff;
+}
+
+.rodape a:hover {
+    text-decoration: underline;
+}
+
+.rodape-creditos {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.rodape-titulo {
+    font-family: "Cinzel", serif;
+    color: #ffffff;
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+.rodape-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px 32px;
+}
+
+.rodape h3 {
+    color: #ffffff;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.rodape ul {
+    list-style: none;
+    padding: 0;
+}
+
+.rodape li {
+    margin-bottom: 6px;
+}
+
+.rodape-aviso {
+    max-width: 1100px;
+    margin: 28px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(233, 233, 239, 0.6);
+}
+
+/* versão curta, nas páginas dos integrantes */
+.rodape-simples {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.rodape-simples .rodape-aviso {
+    margin-top: 12px;
+    padding-top: 12px;
+}
