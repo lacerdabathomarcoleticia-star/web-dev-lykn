@@ -12,14 +12,79 @@
     <title>LYKN</title>
     
 
+    <script>
+      /* mostra a abertura só na primeira vez que a pessoa entra (por sessão) */
+      try { if (sessionStorage.getItem("lykn-intro-vista")) document.documentElement.classList.add("sem-intro"); } catch (e) {}
+    </script>
 </head>
  
 <body id="topo">
 
+  <!-- Abertura: aparece na primeira entrada no site -->
+  <div class="abertura" id="abertura" aria-hidden="true">
+    <div class="abertura-conteudo">
+      <h1 class="abertura-nome">
+        <span style="--d: 0">L</span><span style="--d: 1">Y</span><span style="--d: 2">K</span><span style="--d: 3">N</span>
+      </h1>
+      <span class="abertura-linha"></span>
+      <p class="abertura-sub">bem-vindo</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var abertura = document.getElementById("abertura");
+      if (document.documentElement.classList.contains("sem-intro")) { abertura.remove(); return; }
+      try { sessionStorage.setItem("lykn-intro-vista", "1"); } catch (e) {}
+      document.documentElement.classList.add("intro-ativa");
+      function fechar() {
+        if (!abertura.isConnected) return;
+        abertura.classList.add("saindo");
+        document.documentElement.classList.remove("intro-ativa");
+        setTimeout(function () { abertura.remove(); }, 900);
+      }
+      abertura.addEventListener("click", fechar); /* clicar pula a abertura */
+      setTimeout(fechar, 3200);
+    })();
+  </script>
+
+  
+  <header class="vitrine">
+    <div class="vitrine-barra">
+      <a href="#topo" class="vitrine-logo"><img src="assets/images/traced-Gemini_Generated_Image_v2lxrfv2lxrfv2lx.png" alt="LYKN" width="180"></a>
+      <ul class="vitrine-menu">
+        <li><a href="#solos">SOLOS</a></li>
+        <li><a href="#musicas">MÚSICAS</a></li>
+        <li><a href="#tour">TOUR</a></li>
+      </ul>
+    </div>
+
+    <div class="vitrine-grade">
+      <a class="vitrine-card" href="assets/pages/tui.html">
+        <img src="assets/images/upscalemedia-transformed.webp" alt="Tui">
+        <span class="vitrine-nome">TUI</span>
+      </a>
+      <a class="vitrine-card" href="assets/pages/hong.html">
+        <img src="assets/images/Gemini_Generated_Image_ic0s0kic0s0kic0s.jpg" alt="Hong">
+        <span class="vitrine-nome">HONG</span>
+      </a>
+      <a class="vitrine-card" href="assets/pages/nut.html">
+        <img src="assets/images/upscalemedia-transformed (1).webp" alt="Nut">
+        <span class="vitrine-nome">NUT</span>
+      </a>
+      <a class="vitrine-card" href="assets/pages/lego.html">
+        <img src="assets/images/Lego_Rich_promotional_image_(5).webp" alt="Lego">
+        <span class="vitrine-nome">LEGO</span>
+      </a>
+      <a class="vitrine-card" href="assets/pages/william.html">
+        <img src="assets/images/LYKN_William_Flashback_promotional_image_29.webp" alt="William">
+        <span class="vitrine-nome">WILLIAM</span>
+      </a>
+    </div>
+  </header>
+
 
   <nav >
-   <img src="assets/images/traced-Gemini_Generated_Image_v2lxrfv2lxrfv2lx.png" alt=""  width="55" height="50">
-   </br>
+   
    <p class="centralizar">Olá, seja bem-vindo ao site do <b>LYKN</b>! Aqui você encontrará informações sobre o grupo, seus integrantes, suas músicas e muito mais. 
     <strong><i>Aproveite sua visita!</strong></p> 
     </br>
@@ -27,29 +92,24 @@
  </nav>
  </br>
     <h1 class="inter-uniquifier titulo-logo">
-      <img src="assets/images/traced-lykyou2 (1).png" alt=""  width="90" height="80">
+      <img class="mascote" src="assets/images/traced-lykyou2 (1).png" alt="" width="170">
       <a href="https://www.instagram.com/lykn_official/"><img src="assets/images/traced-Gemini_Generated_Image_v2lxrfv2lxrfv2lx.png" alt="LYKN" width="320"></a>
     </h1>
    </br>
    
 
+ 
 
 
-  
+ <div class="intro-membros">
 
-   <p class="centralizar" > O <strong>LYKN</strong> é um grupo de boy band tailandês que se destacou no cenário do T-Pop com seu estilo único e performances de alto nível. 
+   <div class="intro-coluna">
+     <img class="intro-foto" src="assets/images/꒰_ hongshihoshi ꒱.jpg" alt="Hong" >
+   <p class="texto-intro"> O <strong>LYKN</strong> é um grupo de boy band tailandês que se destacou no cenário do T-Pop com seu estilo único e performances de alto nível. 
     Formado através do reality show de sobrevivência <a href="https://www.youtube.com/watch?v=XobFfV1qKMY&list=PLwPs40jBJTEoH0Jd3CEylorphv9TQvFph"><strong>Project Alpha</strong></a>, o grupo debutou em maio de 2023 com o single "MAY I?" e é composto por <a href="https://www.tiktok.com/@lemmethink2x/video/7656093525380959496"><strong>Hong</strong></a>,
      <a href="https://www.tiktok.com/@n1ky0_/video/7658079040221351189"><strong>Nut</strong></a>, <a href="https://www.tiktok.com/@n1ky0_/video/7676651628933467412"><strong>Tui</strong></a>, <a href="https://www.tiktok.com/@milky_ky45/video/7650296607283465480"><strong>William</strong></a> e <a href="https://www.tiktok.com/@aeditszy/video/7575579592430193921"><strong>Lego</strong></a>.
       O nome LYKN é um homófono de "Lycan", simbolizando a força e a transformação artística dos membros.</p>
-  
-  
-    
-   
-
-
-  <h2 class="centralizar"><i>MEMBROS</i></h2>  
-
- 
+   </div>
 
  <table class="tabela-lykn">
     <thead>
@@ -78,13 +138,14 @@
         </tr>
         <tr>
             <td>WILLIAM</td>
-            <td><a href="https://www.instagram.com/williamjkp/" >Instagram</a></td>
+            <td><a href="https://www.instagram.com/williamjkp/"  target="_blank" >Instagram</a></td>
         </tr>
     </tbody>
 
     
  </table>
- <h2 class="centralizar"><i>SOLOS</i></h2>  
+ </div>
+ <h2 class="centralizar" id="solos"><i>SOLOS</i></h2>  
  
     <div class="scene">
       <div class="carousel ">
@@ -98,7 +159,7 @@
     </div>
  
 
- <h2 class="centralizar"><i>Musicas</i></h2>  
+ <h2 class="centralizar" id="musicas"><i>Musicas</i></h2>  
 
  <table class="tabela-lykn">
     <thead>
@@ -143,35 +204,31 @@
     
 
 
-  <section>
-    <article>
-     <h2 class="centralizar"><i>TOUR</i></h2>
-     
-     <p class="one" >A passagem pelo Brasil foi confirmada durante o evento GMMTV 2026 MAGIC
-      RISER
-      VIBES MAXIMIZED, com apresentação
-      marcada para São Paulo no dia 9 de agosto de 2026, domingo . 
-      Este show faz parte da primeira turnê mundial de grande escala do grupo, a "Dusk & Dawn World Tour 2026", que inclui 18 cidades internacionais.
-      </p>
-    </article>
-  </section>
- </br>
+  
+</br>
 
-
- 
- 
- <h2 class="centralizar"><i>conheça mais os membros </i></h2> 
- <nav>
-
-   <ol>  
-      <li><a href="assets/pages/tui.html"><strong>TUI</strong></a></li>
-      <li><a href="assets/pages/hong.html"><strong>HONG</strong></a ></li>
-      <li><a href="assets/pages/nut.html"><strong>NUT</strong></a></li>
-      <li><a href="assets/pages/lego.html"><strong>LEGO</strong></a></li>
-      <li><a href="assets/pages/william.html"><strong>WILLIAM</strong></a></li>   
-   </ol>
- 
-  </nav>
+<nav class="tour">
+    <section>
+      <article>
+       <h2 id="tour"><i>TOUR</i></h2>
+       
+       <p>A passagem pelo Brasil foi confirmada durante o evento GMMTV 2026 MAGIC
+        RISER
+        VIBES MAXIMIZED, com apresentação
+        marcada para São Paulo no dia 9 de agosto de 2026, domingo . 
+        Este show faz parte da primeira turnê mundial de grande escala do grupo, a "Dusk & Dawn World Tour 2026", que inclui 18 cidades internacionais.
+        </p>
+      </article>
+    </section>
+     </br>
+    <div class="tour-fotos">
+      <img src="assets/images/WhatsApp Image 2026-11-29 at 00.57.42.jpeg"  class="img" alt="1" width="600" height="600"/>
+      <img src="assets/images/WhatsApp Image 2026-11-29 at 00.57.49.jpeg" class="img" alt="3" width="300" height="300"/> 
+      <img src="assets/images/WhatsApp Image 2026-11-29 at 00.57.49 (1).jpeg"  class="img"  alt="2" width="300" height="300"/>
+    </div>
+    
+</nav>
+  </br>
  <a href="https://pt.wikipedia.org/wiki/LYKN">Mais informações</a>
  </br> 
  
@@ -181,7 +238,7 @@
  <h2><i>COMENTÁRIOS</i></h2>
 
  
-  <a href="pages/formulario.html" class="button">se cadastre aqui para saber mais</a>
+  <a href="assets/pages/formulario.html" class="button">se cadastre aqui para saber mais</a>
   <a href="#topo"  class="button">Ir para o topo</a>
   
 
