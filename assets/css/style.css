@@ -400,16 +400,16 @@ section article p {
 }
 
 .tabela-lykn th {
-    background-color: #171044;
+    background-color: #ffffff;
     color: #ffffff;
     padding: 12px;
-    border: 1px solid #171044;
+    border: 1px solid #ffffff;
 }
 
 .tabela-lykn td {
     padding: 10px;
-    border: 1px solid #171044;
-    color: #111111;
+    border: 1px solid #ffffff;
+    color: #ffffff;
 }
 
 .tabela-lykn tr:nth-child(even) {
@@ -417,7 +417,7 @@ section article p {
 }
 
 .tabela-lykn a {
-    color: #0e0548;
+    color: #ffffff;
     text-decoration: none;
     font-weight: bold;
 }
@@ -1320,4 +1320,50 @@ nav {
 .rodape-simples .rodape-aviso {
     margin-top: 12px;
     padding-top: 12px;
+}
+
+/* ======================================================
+   PÁGINA INICIAL: FUNDO ESCURO E TEXTOS BRANCOS
+   (só vale no index.html, que tem class="pagina-inicio" no <html>)
+   ====================================================== */
+
+/* item 2: o fundo da página na mesma cor do theme-color,
+   assim o Safari do iPhone também pinta a barra de escuro */
+html.pagina-inicio,
+html.pagina-inicio body {
+    background-color: #0f0f0f;
+}
+
+/* todos os textos brancos */
+html.pagina-inicio body,
+html.pagina-inicio h1,
+html.pagina-inicio h2,
+html.pagina-inicio h3,
+html.pagina-inicio h4,
+html.pagina-inicio p,
+html.pagina-inicio li,
+html.pagina-inicio td,
+html.pagina-inicio th,
+html.pagina-inicio a {
+    color: #ffffff;
+}
+
+/* links continuam reconhecíveis: sublinhado ao passar o mouse */
+html.pagina-inicio a:hover {
+    text-decoration: underline;
+}
+
+/* menu do topo e cartões da vitrine não ganham sublinhado */
+html.pagina-inicio .vitrine a:hover {
+    text-decoration: none;
+}
+
+/* bordas das tabelas visíveis no fundo escuro */
+html.pagina-inicio .tabela-lykn th {
+    background-color: #1b1b2e;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+html.pagina-inicio .tabela-lykn td {
+    border-color: rgba(255, 255, 255, 0.25);
 }
