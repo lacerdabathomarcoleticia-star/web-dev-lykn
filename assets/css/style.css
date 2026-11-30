@@ -1448,3 +1448,29 @@ html.pagina-inicio .tabela-lykn td {
 .tour-fotos .foto-legenda {
     max-width: 90%;
 }
+
+/* Figuras pequenas ao lado do título nas páginas dos integrantes */
+.titulo-figuras {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 16px;
+}
+
+.titulo-figuras h1 {
+    margin: 0.67em 0;
+}
+
+.figura-titulo {
+    height: 56px;
+    width: auto;
+    max-width: 70px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .titulo-figuras { gap: 8px; }
+    .figura-titulo { height: 40px; max-width: 50px; }
+}
