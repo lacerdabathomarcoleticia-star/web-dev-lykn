@@ -315,7 +315,37 @@
       Todas as fotos e vídeos pertencem aos seus respectivos donos e são usados apenas para divulgação, sem fins lucrativos.</p>
   </footer>
     
+  <script>
+    // linha do topo: enche conforme a rolagem até o final
+    (function () {
+      var barra = document.querySelector('.perfil-progresso span');
+      function atualizar() {
+        var total = document.documentElement.scrollHeight - window.innerHeight;
+        var p = total > 0 ? window.scrollY / total : 0;
+        barra.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
+      }
+      window.addEventListener('scroll', atualizar, { passive: true });
+      window.addEventListener('resize', atualizar);
+      atualizar();
+    })();
 
+    // seções aparecem suavemente ao rolar
+    (function () {
+      var itens = document.querySelectorAll('.perfil-galeria, .perfil-secao');
+      if (!('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('perfil-animar');
+      var obs = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('visivel');
+            obs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      itens.forEach(function (el) { obs.observe(el); });
+    })();
+  </script>
+</body>
 
 
  <!-- jhgjgkbbkk -->
