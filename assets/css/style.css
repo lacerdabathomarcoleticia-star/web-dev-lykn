@@ -1993,12 +1993,12 @@ body {
 
 .buttontui {
     display: inline-block;
-    padding: 12px 24px;
+    padding: 10px 10px;
     background-color: #291911;
     color: #fcfbfa;
-    text-decoration: none;
-    border-radius: 20px;
-    font-size: 30px;
+    
+    border-radius: 10px;
+    font-size: 25px;
     font-weight: bold;
     transition: 0.3s;
     font-family: "Annie Use Your Telescope", cursive;
