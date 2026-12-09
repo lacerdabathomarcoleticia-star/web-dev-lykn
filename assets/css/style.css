@@ -1774,7 +1774,7 @@ html.pagina-perfil body {
     right: 0;
     height: 3px;
     z-index: 1000;
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: rgba(248, 245, 245, 0.08);
 }
 
 .perfil-progresso span {
@@ -1855,7 +1855,7 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
     flex: 0 0 400px;
     scroll-snap-align: start;
     text-align: left;
-    color: rgb(224, 43, 113);
+    color: #dfb582;
 }
 
 .product-card img {
@@ -1888,8 +1888,8 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
     z-index: 2;
     top: 45%;
     transform: translateY(-50%);
-    background: #ffc4df;
-    color: #1b1b1b;
+    background: #dfb582;
+    color: #050505;
     border: none;
     border-radius: 50%;
     width: 38px;
@@ -1929,7 +1929,7 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
     }
 }
 .tui{
- background-color: #3B291D;
+ background-color: #3a281d;
 }
 * {
     margin: 0;
@@ -1979,7 +1979,7 @@ body {
   font-weight: 1000;
   font-style: normal;
   text-align: center;
-  color: #DEB98B;
+  color: #dfb582;
   font-size: clamp(4rem, 12vw, 10rem);
   line-height: 1;
   width: 100%;
@@ -1989,3 +1989,27 @@ body {
   margin: 0 auto;
 }
 
+
+
+.buttontui {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #291911;
+    color: #fcfbfa;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+    font-family: "Annie Use Your Telescope", cursive;
+   
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.buttontui:hover {
+    background-color: #dfb582;
+    transform: translateY(-5px);
+}
