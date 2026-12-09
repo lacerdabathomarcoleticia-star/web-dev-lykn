@@ -1,7 +1,7 @@
 /* Aviso de página de fãs: aparece depois que a abertura termina */
 (function () {
   function avisar() {
-    alert("Esta é uma página de fãs dedicada ao LYKN, criada por fãs e sem vínculo oficial com o grupo ou sua empresa.");
+    alert(" Olá, seja bem-vindo ao site de fãs do LYKN! Aqui você encontrará informações sobre o grupo, seus integrantes, suas músicas e muito mais. Aproveite sua visita!");
   }
 
   var abertura = document.getElementById("abertura");

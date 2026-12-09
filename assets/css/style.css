@@ -3,7 +3,7 @@
 :root{
     --primary: #0f0f0f;
     --back-color: #970c0c49;
-    --nav-color: #040a4a;}
+    --nav-color: #4fb0ff;}
 
 /* Configurações gerais */
 * {
@@ -120,7 +120,7 @@ h3 {
 }
 h4{
     text-align: center;
-    color: rgb(247, 247, 127);
+    color: var(--nav-color);
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
 }
 section {
@@ -1187,7 +1187,7 @@ nav {
     }
 }
 a{
-    color: #efff72;
+    color: var(--nav-color);
     text-decoration: none;
 }
 
@@ -1204,7 +1204,7 @@ a{
 }
 
 .rodape a {
-    color: #efff72;
+    color: var(--nav-color);
 }
 
 .rodape a:hover {
@@ -1780,10 +1780,10 @@ html.pagina-perfil body {
 .perfil-progresso span {
     display: block;
     height: 100%;
-    background: linear-gradient(90deg, #72c6ff, #efff72);
+    background: linear-gradient(90deg, #72c6ff99, #efff72);
     transform: scaleX(0);
     transform-origin: left center;
-    box-shadow: 0 0 10px rgba(114, 198, 255, 0.6);
+    box-shadow: 0 0 10px #72c6ff99;
 }
 
 /* seções aparecem ao rolar */
@@ -2012,4 +2012,75 @@ body {
 .buttontui:hover {
     background-color: #dfb582;
     transform: translateY(-5px);
+}
+
+.frase {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: aparecer 1.5s ease forwards;
+}
+
+.frase1 {
+    animation-delay: 0.5s;
+}
+
+.frase2 {
+    animation-delay: 2s;
+}
+
+.frase3 {
+    animation-delay: 3.5s;
+}
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+
+.tipos-musicas {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+    
+}
+
+.tipos-musicas details {
+
+    border: 1px solid var(--nav-color);
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px var(--nav-color);
+    transition: all 0.3s ease;
+}
+
+.tipos-musicas summary {
+    font-family: "Inter", sans-serif;
+    font-size: 1.4rem;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: bold;
+    outline: none;
+    list-style: none;
+    display: flex;
+    text-align: center;
+   
+}
+
+
+.musicas-container {
+    flex: 1;
+    max-width: 900px;
+    width: 100%;
+    margin: 40px auto;
+    padding: 0 20px;
+    text-align: center;
 }
