@@ -1827,19 +1827,6 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
 
 
 
-.best-sellers {
-    background: #1b1b1b;
-    padding: 70px 35px;
-    text-align: center;
-    overflow: hidden;
-}
-
-.best-sellers h2 {
-    color: #ffc4df;
-    font-size: 32px;
-    margin-bottom: 45px;
-    font-family: Arial, sans-serif;
-}
 
 .carousel-container {
     position: relative;
@@ -1851,13 +1838,13 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
 
 .product-carousel {
     display: flex;
-    gap: 25px;
+    gap: 70px;
     overflow-x: auto;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     width: 100%;
-    padding: 10px 5px 20px;
+    padding: 7px 3px 40px;
 }
 
 .product-carousel::-webkit-scrollbar {
@@ -1865,10 +1852,10 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
 }
 
 .product-card {
-    flex: 0 0 200px;
+    flex: 0 0 400px;
     scroll-snap-align: start;
     text-align: left;
-    color: white;
+    color: rgb(224, 43, 113);
 }
 
 .product-card img {
@@ -1893,22 +1880,8 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
     margin-bottom: 10px;
 }
 
-.cart-btn {
-    width: 100%;
-    background: transparent;
-    color: white;
-    border: 1px solid #ffc4df;
-    border-radius: 20px;
-    padding: 8px;
-    font-size: 10px;
-    cursor: pointer;
-    transition: 0.3s;
-}
 
-.cart-btn:hover {
-    background: #ffc4df;
-    color: #1b1b1b;
-}
+
 
 .arrow {
     position: absolute;
@@ -1956,5 +1929,80 @@ html.perfil-animar .visivel .perfil-titulo-secao::after {
     }
 }
 .tui{
- background-color: #ffc4df;
+ background-color: #352006;
 }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.banner {
+    width: 90%;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+   
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
+
+/* Notebooks menores */
+@media (max-width: 1024px) {
+    .banner {
+        height: 100svh;
+    }
+
+    .banner img {
+        width: 100%;
+        height: auto;
+        max-height: 100%;
+    }
+}
+
+/* Celulares */
+@media (max-width: 600px) {
+    .banner {
+        height: auto;
+        min-height: 100svh;
+    }
+
+    .banner img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+}
+.annie-use-your-telescope-regular {
+  font-family: "Annie Use Your Telescope", cursive;
+  font-weight: 1000;
+  font-style: normal;
+  text-align: center;
+  color: #f8d229;
+  font-size: clamp(4rem, 12vw, 10rem);
+  line-height: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+}
+
