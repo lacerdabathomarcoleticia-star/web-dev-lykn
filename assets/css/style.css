@@ -1648,7 +1648,7 @@ html.pagina-perfil body {
 .perfil-fotos-solo {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 10px;
 }
 
 /* Project Alpha */
@@ -2083,4 +2083,59 @@ body {
     margin: 40px auto;
     padding: 0 20px;
     text-align: center;
+}
+/* Remove a margem padrão do navegador para ocupar a tela toda */
+body {
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.integrantes {
+    width: 100vw;
+    margin-left: calc(50% - 50vw); /* Garante largura total mesmo dentro de um container */
+    overflow: hidden;
+    background: transparent; /* Remove o fundo preto */
+    padding: 30px 0;
+}
+
+.nomes {
+    display: flex;
+    align-items: center; /* Centraliza o coração verticalmente no meio dos nomes */
+    width: max-content;
+    gap: 60px;
+    padding-right: 60px; /* Evita "pulo" no loop da animação */
+    animation: passar 20s linear infinite;
+}
+
+.nomes span {
+    font-family: 'Cinzel', serif; /* Fonte diferente (pode trocar por outra do Google Fonts) */
+    font-size: clamp(40px, 8vw, 100px);
+    font-weight: 700;
+    color: white;
+    white-space: nowrap;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.nomes .coracao {
+    font-family: sans-serif;
+    font-size: clamp(28px, 5vw, 65px);
+    display: inline-flex;
+    align-items: center;
+}
+
+@keyframes passar {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Respeita a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    .nomes {
+        animation: none;
+    }
 }
